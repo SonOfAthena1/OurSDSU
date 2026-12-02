@@ -7,10 +7,13 @@ type CoursesResponse = {
 };
 
 /**
- * TODO add docu here
- * @param subject
- * @param courseNumber
- * @returns
+ * Fetches a list of courses for a given semester from the backend, optionally
+ * filtered by search criteria.
+ *
+ * @param semesterId - The unique identifier of the semester to query.
+ * @param filters - Optional search criteria to narrow down the course results (e.g., subject, course number, GE categories, schedule, units, location, or availability).
+ * @returns A promise that resolves to an array of matching {@link Course} objects.
+ * @throws {Error} Throws an error if the network request fails or returns a non-OK status.
  */
 export async function getCourses(
   semesterId: number,
