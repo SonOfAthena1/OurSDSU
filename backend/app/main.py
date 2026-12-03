@@ -240,8 +240,8 @@ def courses(
                 if days == 0:
                     conditions.append("s.meeting_days = 0")
                 else:
-                    conditions.append("s.meeting_days = %s")
-                    parameters.append(days)
+                    conditions.append("(s.meeting_days & %s) = %s")
+                    parameters.extend((days, days))
 
             # Optional earliest start time.
             if early_start_time is not None:
