@@ -87,9 +87,8 @@ const CourseProvider = ({ children }: CourseProviderProps) => {
     let startBeforeStr = null;
 
     if (dayMaskList.includes(0)) {
-      daysMask = 0
-    }
-    else if (dayMaskList.length !== 0) {
+      daysMask = 0;
+    } else if (dayMaskList.length !== 0) {
       daysMask = dayMaskList.reduce((total, current) => total + current, 0);
     }
 
